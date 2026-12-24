@@ -1,0 +1,11 @@
+# SecurityAI - pinned to what was verified on this machine (Python 3.12, Windows x64)
+# torch/torchvision are CPU builds; they must come from the pytorch CPU index.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+ultralytics==8.4.220
+opencv-python==5.1.0.95
+numpy==2.5.4
+arabic-reshaper==3.1.0
+python-bidi==0.6.12

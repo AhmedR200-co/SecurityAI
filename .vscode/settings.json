@@ -1,0 +1,54 @@
+{
+  // ── Interpreter: the project's own venv on D: ─────────────────
+  "python.defaultInterpreterPath": "D:\\SecurityAI\\.venv\\Scripts\\python.exe",
+  "python.terminal.activateEnvironment": true,
+  "python.analysis.typeCheckingMode": "off",
+  "python.analysis.extraPaths": [
+    "D:\\SecurityAI"
+  ],
+  "python.analysis.exclude": [
+    ".venv/**",
+    "wheels/**",
+    "logs/**",
+    "media/**"
+  ],
+  "python.testing.pytestEnabled": false,
+  "python.testing.unittestEnabled": false,
+
+  // ── Editor ────────────────────────────────────────────────────
+  "editor.formatOnSave": false,
+  "editor.rulers": [
+    95
+  ],
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true
+  },
+  "files.watcherExclude": {
+    "**/.venv/**": true,
+    "**/wheels/**": true,
+    "**/logs/**": true,
+    "**/media/**": true
+  },
+  "search.exclude": {
+    "**/.venv": true,
+    "**/wheels": true,
+    "**/*.pt": true,
+    "**/*.whl": true
+  },
+  "files.associations": {
+    "*.pt": "binary"
+  },
+
+  // ── Terminal: always land in the project root, UTF-8 for Arabic ──
+  "terminal.integrated.cwd": "D:\\SecurityAI",
+  "terminal.integrated.env.windows": {
+    "PYTHONIOENCODING": "utf-8",
+    "PYTHONUTF8": "1",
+    "SECURITYAI_ROOT": "D:\\SecurityAI"
+  },
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+
+  // ── The model weights are large; never let git try to pack them ──
+  "git.ignoreLimitWarning": true
+}

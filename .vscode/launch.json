@@ -1,0 +1,149 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // F5 – the everyday run: two models on the webcam
+      "name": "▶  Camera  (weapon + behavior)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}\\app.py",
+      "args": [
+        "--models",
+        "weapon,behavior",
+        "--source",
+        "0"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "noDebug": true,
+      "env": {
+        "PYTHONIOENCODING": "utf-8",
+        "PYTHONUNBUFFERED": "1"
+      }
+    },
+    {
+      // All four models – slow on this CPU, see README
+      "name": "▶  Camera  (ALL 4 models)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}\\app.py",
+      "args": [
+        "--models",
+        "all",
+        "--source",
+        "0"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "noDebug": true,
+      "env": {
+        "PYTHONIOENCODING": "utf-8",
+        "PYTHONUNBUFFERED": "1"
+      }
+    },
+    {
+      // No arguments -> app.py asks you for models, then for the source
+      "name": "▶  Interactive  (asks what to run)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}\\app.py",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "noDebug": true,
+      "env": {
+        "PYTHONIOENCODING": "utf-8",
+        "PYTHONUNBUFFERED": "1"
+      }
+    },
+    {
+      // Real debugger: pauses on breakpoints. Use --frames so it stops by itself.
+      "name": "🐞 Debug camera  (breakpoints, 10 frames)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}\\app.py",
+      "args": [
+        "--models",
+        "weapon,behavior",
+        "--source",
+        "0",
+        "--frames",
+        "10",
+        "--no-alarm"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "PYTHONIOENCODING": "utf-8",
+        "PYTHONUNBUFFERED": "1"
+      }
+    },
+    {
+      "name": "📊 Benchmark  (measure FPS)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}\\app.py",
+      "args": [
+        "--models",
+        "weapon,behavior",
+        "--bench",
+        "--no-alarm"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "noDebug": true
+    },
+    {
+      "name": "📋 List models",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}\\app.py",
+      "args": [
+        "--list"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "noDebug": true
+    },
+    {
+      "name": "🖼  Run one image",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}\\app.py",
+      "args": [
+        "--models",
+        "all",
+        "--image",
+        "${input:imagePath}",
+        "--no-alarm"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "noDebug": true
+    },
+    {
+      "name": "📄 Debug the file I have open",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "justMyCode": true
+    }
+  ],
+  "inputs": [
+    {
+      "id": "imagePath",
+      "type": "promptString",
+      "description": "Path to an image or video file",
+      "default": "D:\\SecurityAI\\media"
+    }
+  ]
+}

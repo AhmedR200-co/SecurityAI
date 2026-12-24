@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local state - regenerated, never belongs in git
+logs/*
+media/*
+!logs/.keep
+!media/.keep
+
+# Offline package cache (264 MB)
+wheels/
+
+# Model weights - keep out of a normal commit, ship them separately
+*.pt
+
+# OS / editor noise
+Thumbs.db
+desktop.ini
+
+# Secrets - if you ever re-add Firebase
+firebase_auth.json
+*.credentials.json
+.env
